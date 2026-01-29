@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)file:///C:/Users/MTIADMIN/Downloads/my-private-sanctuary%20(3).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Private Sanctuary</title>
+    <link href="./My Private Sanctuary_files/css2" rel="stylesheet">
+    <style>
+        :root {
+            --parchment: #0a0a0a;
+            --ink: #ffffff;
+            --gold: #d4a574;
+            --sage: #4a7c9e;
+            --border: #2a2a2a;
+            --shadow: rgba(74, 124, 158, 0.2);
+            --soft-white: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--parchment);
+            color: var(--ink);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 2rem;
+            animation: fadeInPage 0.5s ease-out;
+            opacity: 0;
+        }
+
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Homepage Styles */
+        .homepage {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 3rem 2rem;
+            position: relative;
+        }
+
+        .signature {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Crimson Pro', serif;
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--sage);
+            letter-spacing: 0.15em;
+            opacity: 0.7;
+        }
+
+        .signature::before {
+            content: '© ';
+            font-size: 0.85rem;
+        }
+
+        .homepage-quote {
+            font-size: 1.8rem;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--ink);
+            max-width: 900px;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .homepage-quote::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.5;
+        }
+
+        .homepage-quote::after {
+            content: '"';
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.5;
+        }
+
+        .quote-author {
+            font-size: 1.2rem;
+            color: var(--sage);
+            margin-bottom: 4rem;
+        }
+
+        .reveal-btn {
+            padding: 1.2rem 3rem;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reveal-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: var(--gold);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s ease, height 0.5s ease;
+            z-index: -1;
+        }
+
+        .reveal-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .reveal-btn:hover {
+            color: #0a0a0a;
+            border-color: var(--gold);
+        }
+
+        .main-options {
+            display: none;
+            gap: 2rem;
+            margin-top: 3rem;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .main-options.visible {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .option-card {
+            padding: 2rem 3rem;
+            background: var(--soft-white);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--shadow);
+            min-width: 200px;
+        }
+
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px var(--shadow);
+            border-color: var(--gold);
+        }
+
+        .option-card h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: var(--ink);
+            margin-bottom: 0.5rem;
+        }
+
+        .option-card p {
+            font-size: 1rem;
+            color: var(--sage);
+        }
+
+        /* Header for internal pages */
+        .page-header {
+            text-align: center;
+            padding: 2rem 0 3rem;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .page-header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--ink);
+            margin-bottom: 1rem;
+        }
+
+        .page-header .edit-theme-btn {
+            margin-top: 1rem;
+        }
+
+        .back-btn {
+            padding: 0.6rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--ink);
+            font-family: 'Crimson Pro', serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.05em;
+        }
+
+        .back-btn:hover {
+            background: var(--sage);
+            color: white;
+            border-color: var(--sage);
+        }
+
+        /* Themes Grid */
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .theme-card {
+            padding: 1.5rem;
+            background: var(--soft-white);
+            border-left: 4px solid var(--sage);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px var(--shadow);
+            position: relative;
+        }
+
+        .theme-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .theme-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--ink);
+            margin-bottom: 0.5rem;
+        }
+
+        .theme-card .poem-count {
+            font-size: 0.9rem;
+            color: var(--sage);
+            font-style: italic;
+        }
+
+        .theme-card .delete-theme {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: transparent;
+            border: none;
+            color: var(--sage);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.3rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .theme-card:hover .delete-theme {
+            opacity: 1;
+        }
+
+        .theme-card .delete-theme:hover {
+            color: #c44536;
+        }
+
+        /* Add New Section */
+        .add-new-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: var(--soft-white);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            font-family: 'Crimson Pro', serif;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+            color: var(--sage);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            background: var(--parchment);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--ink);
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: #0a0a0a;
+        }
+
+        textarea {
+            min-height: 70vh;
+            resize: none;
+            line-height: 2.5;
+            padding: 2rem;
+            font-size: 1.2rem;
+            overflow-y: auto;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+        }
+
+        textarea::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        .btn-primary {
+            padding: 0.9rem 2.5rem;
+            background: var(--gold);
+            color: white;
+            border: none;
+            font-family: 'Crimson Pro', serif;
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-primary:hover {
+            background: var(--ink);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        /* Poem/Writing List */
+        .items-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .item-card {
+            padding: 1.5rem;
+            background: var(--soft-white);
+            border-left: 3px solid var(--gold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .item-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--ink);
+        }
+
+        .item-card .item-date {
+            font-size: 0.9rem;
+            color: var(--sage);
+            font-style: italic;
+        }
+
+        /* Full View */
+        .full-view {
+            padding: 3rem;
+            background: var(--soft-white);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .full-view h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--ink);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .full-view .metadata {
+            text-align: center;
+            color: var(--sage);
+            font-style: italic;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .full-view .content {
+            font-size: 1.2rem;
+            line-height: 2;
+            white-space: pre-wrap;
+            color: var(--ink);
+            margin-bottom: 3rem;
+        }
+
+        .poem-signature {
+            text-align: right;
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--gold);
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .poem-signature::before {
+            content: '— ';
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn-delete {
+            padding: 0.7rem 1.8rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--sage);
+            font-family: 'Crimson Pro', serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-delete:hover {
+            background: #c44536;
+            color: white;
+            border-color: #c44536;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--sage);
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+
+        /* Floating Add Button */
+        .floating-add-btn {
+            position: fixed;
+            bottom: 3rem;
+            right: 3rem;
+            width: 65px;
+            height: 65px;
+            background: var(--gold);
+            color: #0a0a0a;
+            border: none;
+            border-radius: 50%;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(212, 165, 116, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 300;
+        }
+
+        .floating-add-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 6px 30px rgba(212, 165, 116, 0.6);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a1a1a;
+            padding: 4rem;
+            border: 1px solid var(--border);
+            max-width: 95vw;
+            width: 95vw;
+            max-height: 95vh;
+            height: 95vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+            animation: slideIn 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+        }
+
+        .modal-content::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        .modal-content form {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-content form .form-group:last-of-type {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-content form .form-group:last-of-type textarea {
+            flex: 1;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: var(--ink);
+        }
+
+        .close-modal {
+            background: transparent;
+            border: none;
+            color: var(--sage);
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        .btn-edit {
+            padding: 0.7rem 1.8rem;
+            background: transparent;
+            border: 1px solid var(--sage);
+            color: var(--sage);
+            font-family: 'Crimson Pro', serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit:hover {
+            background: var(--sage);
+            color: white;
+            border-color: var(--sage);
+        }
+
+        .edit-theme-btn {
+            padding: 0.7rem 1.8rem;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Crimson Pro', serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.05em;
+        }
+
+        .edit-theme-btn:hover {
+            background: var(--gold);
+            color: #0a0a0a;
+        }
+
+        @media (max-width: 768px) {
+            .homepage-quote {
+                font-size: 1.8rem;
+            }
+
+            .signature {
+                position: static;
+                margin-bottom: 2rem;
+                font-size: 1rem;
+            }
+
+            .main-options {
+                flex-direction: column;
+            }
+
+            .themes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-view {
+                padding: 2rem 1.5rem;
+            }
+
+            .floating-add-btn {
+                bottom: 2rem;
+                right: 2rem;
+                width: 55px;
+                height: 55px;
+                font-size: 1.7rem;
+            }
+
+            .modal-content {
+                padding: 2rem;
+                width: 98vw;
+                max-width: 98vw;
+            }
+
+            textarea {
+                padding: 1rem;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HOMEPAGE -->
+    <div id="homepage" class="page active">
+        <div class="homepage">
+            <div class="signature">Serah</div>
+            <p class="homepage-quote">We don't read and write poetry because it's cute. We read and write poetry because we are members of the human race. And the human race is filled with passion. And medicine, law, business, engineering, these are noble pursuits and necessary to sustain life. But poetry, beauty, romance, love, these are what we stay alive for.</p>
+            <p class="quote-author">— Dead Poets Society</p>
+            <button class="reveal-btn" onclick="revealOptions()">Enter My Sanctuary</button>
+            
+            <div id="main-options" class="main-options">
+                <div class="option-card" onclick="navigateTo(&#39;poems&#39;)">
+                    <h2>Poems</h2>
+                    <p>Verses of the soul</p>
+                </div>
+                <div class="option-card" onclick="navigateTo(&#39;writings&#39;)">
+                    <h2>Writings</h2>
+                    <p>Thoughts &amp; musings</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- POEMS PAGE (Themes View) -->
+    <div id="poems-page" class="page">
+        <div class="container">
+            <div class="page-header">
+                <button class="back-btn" onclick="navigateTo(&#39;homepage&#39;)">← Back to Home</button>
+                <h1>Poetry by Theme</h1>
+            </div>
+
+            <div id="themes-list" class="themes-grid">
+                    <div class="theme-card" onclick="viewTheme(1769684577575)">
+                        <button class="delete-theme" onclick="deleteTheme(1769684577575, event)">✕</button>
+                        <h3>Acceptance</h3>
+                        <p class="poem-count">1 poem</p>
+                    </div>
+                </div>
+        </div>
+        <button class="floating-add-btn" onclick="openModal(&#39;theme&#39;)">+</button>
+    </div>
+
+    <!-- THEME POEMS PAGE (Poems within a theme) -->
+    <div id="theme-poems-page" class="page">
+        <div class="container">
+            <div class="page-header">
+                <button class="back-btn" onclick="navigateTo(&#39;poems&#39;)">← Back to Themes</button>
+                <h1 id="current-theme-title">Acceptance</h1>
+                <button class="edit-theme-btn" onclick="editThemeName()">Edit Theme Name</button>
+            </div>
+
+            <div id="theme-poems-list" class="items-list">
+                <div class="item-card" onclick="viewPoem(1769684619037)">
+                    <h3>A Winter Night </h3>
+                    <span class="item-date">January 29, 2026</span>
+                </div>
+            </div>
+        </div>
+        <button class="floating-add-btn" onclick="openModal(&#39;poem&#39;)">+</button>
+    </div>
+
+    <!-- SINGLE POEM VIEW -->
+    <div id="poem-view-page" class="page">
+        <div class="container">
+            <div class="page-header">
+                <button class="back-btn" onclick="backToThemePoems()">← Back to Poems</button>
+            </div>
+
+            <div id="poem-full-view" class="full-view"></div>
+        </div>
+    </div>
+
+    <!-- WRITINGS PAGE -->
+    <div id="writings-page" class="page">
+        <div class="container">
+            <div class="page-header">
+                <button class="back-btn" onclick="navigateTo(&#39;homepage&#39;)">← Back to Home</button>
+                <h1>My Writings</h1>
+            </div>
+
+            <div id="writings-list" class="items-list"><div class="empty-state">No writings yet. Click the + button to start writing.</div></div>
+        </div>
+        <button class="floating-add-btn" onclick="openModal(&#39;writing&#39;)">+</button>
+    </div>
+
+    <!-- SINGLE WRITING VIEW -->
+    <div id="writing-view-page" class="page">
+        <div class="container">
+            <div class="page-header">
+                <button class="back-btn" onclick="navigateTo(&#39;writings&#39;)">← Back to Writings</button>
+            </div>
+
+            <div id="writing-full-view" class="full-view"></div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <!-- Add Theme Modal -->
+    <div id="theme-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Theme</h2>
+                <button class="close-modal" onclick="closeModal(&#39;theme&#39;)">×</button>
+            </div>
+            <form onsubmit="addTheme(event)">
+                <div class="form-group">
+                    <label for="theme-name">Theme Name</label>
+                    <input type="text" id="theme-name" placeholder="e.g., Love, Nature, Loss" required="">
+                </div>
+                <button type="submit" class="btn-primary">Create Theme &amp; Add First Poem</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Poem Modal -->
+    <div id="poem-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Poem</h2>
+                <button class="close-modal" onclick="closeModal(&#39;poem&#39;)">×</button>
+            </div>
+            <form onsubmit="addPoem(event)">
+                <div class="form-group">
+                    <label for="poem-title">Poem Title</label>
+                    <input type="text" id="poem-title" required="">
+                </div>
+                <div class="form-group">
+                    <label for="poem-content">Your Poem</label>
+                    <textarea id="poem-content" required=""></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Save Poem</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Writing Modal -->
+    <div id="writing-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Writing</h2>
+                <button class="close-modal" onclick="closeModal(&#39;writing&#39;)">×</button>
+            </div>
+            <form onsubmit="addWriting(event)">
+                <div class="form-group">
+                    <label for="writing-title">Title</label>
+                    <input type="text" id="writing-title" required="">
+                </div>
+                <div class="form-group">
+                    <label for="writing-content">Your Writing</label>
+                    <textarea id="writing-content" required=""></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Save Writing</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Poem Modal -->
+    <div id="edit-poem-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Poem</h2>
+                <button class="close-modal" onclick="closeModal(&#39;edit-poem&#39;)">×</button>
+            </div>
+            <form onsubmit="saveEditedPoem(event)">
+                <div class="form-group">
+                    <label for="edit-poem-title">Poem Title</label>
+                    <input type="text" id="edit-poem-title" required="">
+                </div>
+                <div class="form-group">
+                    <label for="edit-poem-content">Your Poem</label>
+                    <textarea id="edit-poem-content" required=""></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Writing Modal -->
+    <div id="edit-writing-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Writing</h2>
+                <button class="close-modal" onclick="closeModal(&#39;edit-writing&#39;)">×</button>
+            </div>
+            <form onsubmit="saveEditedWriting(event)">
+                <div class="form-group">
+                    <label for="edit-writing-title">Title</label>
+                    <input type="text" id="edit-writing-title" required="">
+                </div>
+                <div class="form-group">
+                    <label for="edit-writing-content">Your Writing</label>
+                    <textarea id="edit-writing-content" required=""></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Theme Modal -->
+    <div id="edit-theme-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Theme Name</h2>
+                <button class="close-modal" onclick="closeModal(&#39;edit-theme&#39;)">×</button>
+            </div>
+            <form onsubmit="saveEditedTheme(event)">
+                <div class="form-group">
+                    <label for="edit-theme-name">Theme Name</label>
+                    <input type="text" id="edit-theme-name" placeholder="e.g., Love, Nature, Loss" required="">
+                </div>
+                <button type="submit" class="btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize data
+        let themes = JSON.parse(localStorage.getItem('themes') || '[]');
+        let poems = JSON.parse(localStorage.getItem('poems') || '[]');
+        let writings = JSON.parse(localStorage.getItem('writings') || '[]');
+        let currentTheme = null;
+        let currentPoem = null;
+        let currentWriting = null;
+        let pendingTheme = null; // For the new theme workflow
+
+        // Modal Functions
+        function openModal(type) {
+            document.getElementById(type + '-modal').classList.add('active');
+        }
+
+        function closeModal(type) {
+            document.getElementById(type + '-modal').classList.remove('active');
+            // Reset forms
+            if (type === 'theme') document.getElementById('theme-name').value = '';
+            if (type === 'poem') {
+                document.getElementById('poem-title').value = '';
+                document.getElementById('poem-content').value = '';
+            }
+            if (type === 'writing') {
+                document.getElementById('writing-title').value = '';
+                document.getElementById('writing-content').value = '';
+            }
+            if (type === 'edit-poem') {
+                document.getElementById('edit-poem-title').value = '';
+                document.getElementById('edit-poem-content').value = '';
+            }
+            if (type === 'edit-writing') {
+                document.getElementById('edit-writing-title').value = '';
+                document.getElementById('edit-writing-content').value = '';
+            }
+            if (type === 'edit-theme') {
+                document.getElementById('edit-theme-name').value = '';
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+
+        // Navigation
+        function navigateTo(page) {
+            // Special handling for homepage
+            if (page === 'homepage') {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                const homepage = document.getElementById('homepage');
+                homepage.classList.add('active');
+                // Reset the reveal button state
+                document.getElementById('main-options').classList.remove('visible');
+                return;
+            }
+            
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(page + '-page').classList.add('active');
+            
+            // Render content based on page
+            if (page === 'poems') renderThemes();
+            if (page === 'writings') renderWritings();
+        }
+
+        function revealOptions() {
+            document.getElementById('main-options').classList.add('visible');
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        }
+
+        // THEMES
+        function addTheme(event) {
+            event.preventDefault();
+            const theme = {
+                id: Date.now(),
+                name: document.getElementById('theme-name').value,
+                createdAt: new Date().toISOString()
+            };
+            themes.push(theme);
+            localStorage.setItem('themes', JSON.stringify(themes));
+            
+            // Store this as pending theme and open poem modal
+            pendingTheme = theme;
+            closeModal('theme');
+            
+            // Navigate to the theme and open poem modal
+            currentTheme = theme;
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('theme-poems-page').classList.add('active');
+            document.getElementById('current-theme-title').textContent = currentTheme.name;
+            renderThemePoems();
+            
+            // Open the poem modal immediately with a small delay
+            setTimeout(() => {
+                openModal('poem');
+            }, 100);
+        }
+
+        function deleteTheme(themeId, event) {
+            event.stopPropagation();
+            if (confirm('Delete this theme? All poems in this theme will also be deleted.')) {
+                themes = themes.filter(t => t.id !== themeId);
+                poems = poems.filter(p => p.themeId !== themeId);
+                localStorage.setItem('themes', JSON.stringify(themes));
+                localStorage.setItem('poems', JSON.stringify(poems));
+                renderThemes();
+            }
+        }
+
+        function renderThemes() {
+            const list = document.getElementById('themes-list');
+            if (themes.length === 0) {
+                list.innerHTML = '<div class="empty-state">No themes yet. Click the + button to create your first theme.</div>';
+                return;
+            }
+            
+            list.innerHTML = themes.map(theme => {
+                const poemCount = poems.filter(p => p.themeId === theme.id).length;
+                return `
+                    <div class="theme-card" onclick="viewTheme(${theme.id})">
+                        <button class="delete-theme" onclick="deleteTheme(${theme.id}, event)">✕</button>
+                        <h3>${theme.name}</h3>
+                        <p class="poem-count">${poemCount} poem${poemCount !== 1 ? 's' : ''}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function viewTheme(themeId) {
+            currentTheme = themes.find(t => t.id === themeId);
+            document.getElementById('current-theme-title').textContent = currentTheme.name;
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('theme-poems-page').classList.add('active');
+            renderThemePoems();
+        }
+
+        function editThemeName() {
+            document.getElementById('edit-theme-name').value = currentTheme.name;
+            openModal('edit-theme');
+        }
+
+        function saveEditedTheme(event) {
+            event.preventDefault();
+            const themeIndex = themes.findIndex(t => t.id === currentTheme.id);
+            if (themeIndex !== -1) {
+                themes[themeIndex].name = document.getElementById('edit-theme-name').value;
+                localStorage.setItem('themes', JSON.stringify(themes));
+                currentTheme.name = themes[themeIndex].name;
+                document.getElementById('current-theme-title').textContent = currentTheme.name;
+            }
+            closeModal('edit-theme');
+            renderThemes(); // Update the themes list as well
+        }
+
+        // POEMS
+        function addPoem(event) {
+            event.preventDefault();
+            const poem = {
+                id: Date.now(),
+                themeId: currentTheme.id,
+                title: document.getElementById('poem-title').value,
+                content: document.getElementById('poem-content').value,
+                date: new Date().toISOString()
+            };
+            poems.push(poem);
+            localStorage.setItem('poems', JSON.stringify(poems));
+            
+            closeModal('poem');
+            pendingTheme = null; // Clear pending theme
+            renderThemePoems();
+        }
+
+        function renderThemePoems() {
+            const list = document.getElementById('theme-poems-list');
+            const themePoems = poems.filter(p => p.themeId === currentTheme.id);
+            
+            if (themePoems.length === 0) {
+                list.innerHTML = '<div class="empty-state">No poems in this theme yet. Click the + button to write your first poem.</div>';
+                return;
+            }
+            
+            list.innerHTML = themePoems.map(poem => `
+                <div class="item-card" onclick="viewPoem(${poem.id})">
+                    <h3>${poem.title}</h3>
+                    <span class="item-date">${formatDate(poem.date)}</span>
+                </div>
+            `).join('');
+        }
+
+        function viewPoem(poemId) {
+            currentPoem = poems.find(p => p.id === poemId);
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('poem-view-page').classList.add('active');
+            
+            document.getElementById('poem-full-view').innerHTML = `
+                <h2>${currentPoem.title}</h2>
+                <div class="metadata">${formatDate(currentPoem.date)}</div>
+                <div class="content">${currentPoem.content}</div>
+                <div class="poem-signature">Serah</div>
+                <div class="action-buttons">
+                    <button class="btn-edit" onclick="editPoem(${currentPoem.id})">Edit Poem</button>
+                    <button class="btn-delete" onclick="deletePoem(${currentPoem.id})">Delete Poem</button>
+                </div>
+            `;
+        }
+
+        function editPoem(poemId) {
+            currentPoem = poems.find(p => p.id === poemId);
+            document.getElementById('edit-poem-title').value = currentPoem.title;
+            document.getElementById('edit-poem-content').value = currentPoem.content;
+            openModal('edit-poem');
+        }
+
+        function saveEditedPoem(event) {
+            event.preventDefault();
+            const poemIndex = poems.findIndex(p => p.id === currentPoem.id);
+            if (poemIndex !== -1) {
+                poems[poemIndex].title = document.getElementById('edit-poem-title').value;
+                poems[poemIndex].content = document.getElementById('edit-poem-content').value;
+                poems[poemIndex].date = new Date().toISOString(); // Update date to show when edited
+                localStorage.setItem('poems', JSON.stringify(poems));
+            }
+            closeModal('edit-poem');
+            viewPoem(currentPoem.id); // Refresh the view
+        }
+
+        function deletePoem(poemId) {
+            if (confirm('Delete this poem?')) {
+                poems = poems.filter(p => p.id !== poemId);
+                localStorage.setItem('poems', JSON.stringify(poems));
+                backToThemePoems();
+            }
+        }
+
+        function backToThemePoems() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('theme-poems-page').classList.add('active');
+            renderThemePoems();
+        }
+
+        // WRITINGS
+        function addWriting(event) {
+            event.preventDefault();
+            const writing = {
+                id: Date.now(),
+                title: document.getElementById('writing-title').value,
+                content: document.getElementById('writing-content').value,
+                date: new Date().toISOString()
+            };
+            writings.push(writing);
+            localStorage.setItem('writings', JSON.stringify(writings));
+            
+            closeModal('writing');
+            renderWritings();
+        }
+
+        function renderWritings() {
+            const list = document.getElementById('writings-list');
+            
+            if (writings.length === 0) {
+                list.innerHTML = '<div class="empty-state">No writings yet. Click the + button to start writing.</div>';
+                return;
+            }
+            
+            list.innerHTML = writings.map(writing => `
+                <div class="item-card" onclick="viewWriting(${writing.id})">
+                    <h3>${writing.title}</h3>
+                    <span class="item-date">${formatDate(writing.date)}</span>
+                </div>
+            `).join('');
+        }
+
+        function viewWriting(writingId) {
+            currentWriting = writings.find(w => w.id === writingId);
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('writing-view-page').classList.add('active');
+            
+            document.getElementById('writing-full-view').innerHTML = `
+                <h2>${currentWriting.title}</h2>
+                <div class="metadata">${formatDate(currentWriting.date)}</div>
+                <div class="content">${currentWriting.content}</div>
+                <div class="action-buttons">
+                    <button class="btn-edit" onclick="editWriting(${currentWriting.id})">Edit Writing</button>
+                    <button class="btn-delete" onclick="deleteWriting(${currentWriting.id})">Delete Writing</button>
+                </div>
+            `;
+        }
+
+        function editWriting(writingId) {
+            currentWriting = writings.find(w => w.id === writingId);
+            document.getElementById('edit-writing-title').value = currentWriting.title;
+            document.getElementById('edit-writing-content').value = currentWriting.content;
+            openModal('edit-writing');
+        }
+
+        function saveEditedWriting(event) {
+            event.preventDefault();
+            const writingIndex = writings.findIndex(w => w.id === currentWriting.id);
+            if (writingIndex !== -1) {
+                writings[writingIndex].title = document.getElementById('edit-writing-title').value;
+                writings[writingIndex].content = document.getElementById('edit-writing-content').value;
+                writings[writingIndex].date = new Date().toISOString(); // Update date to show when edited
+                localStorage.setItem('writings', JSON.stringify(writings));
+            }
+            closeModal('edit-writing');
+            viewWriting(currentWriting.id); // Refresh the view
+        }
+
+        function deleteWriting(writingId) {
+            if (confirm('Delete this writing?')) {
+                writings = writings.filter(w => w.id !== writingId);
+                localStorage.setItem('writings', JSON.stringify(writings));
+                navigateTo('writings');
+            }
+        }
+
+        // Initial render
+        renderThemes();
+        renderWritings();
+    </script>
+
+</body></html>
